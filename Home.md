@@ -1,3 +1,3 @@
 Welcome to the deltaspike-config-advanced wiki!
 
-[Link Text](URL_to_wiki)
+[Building the libraries](https://github.com/chattersley/deltaspike-config-advanced/wiki/Build-the-libraries)
