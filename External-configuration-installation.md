@@ -1,5 +1,3 @@
-## External configuration installation
-
 The external configuration allows for internal property files to be overridden by a referenced external file.
 
 To use the external configuration.
