@@ -35,6 +35,9 @@ public class ApplicationExternalFileConfigSourceProvider extends ExternalFileCon
   /** Property file name. */
   private static final String PROPERTY_FILE = "app.properties";
 
+  /** Configuration folder key. */
+  private static final String CONFIGURATION_FOLDER_KEY = "test.properties.folder";
+
   /**
    * {@inheritDoc}.
    */
@@ -48,7 +51,7 @@ public class ApplicationExternalFileConfigSourceProvider extends ExternalFileCon
    */
   @Override
   public String getConfigurationFolderKey() {
-    return "my.values.properties.folder";
+    return CONFIGURATION_FOLDER_KEY;
   }
 
   /**
