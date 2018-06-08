@@ -19,6 +19,8 @@ Add the dependency in Maven
 Then create a `ConfigSourceProvider` by extending `com.bearingsoftware.deltaspike.config.ExternalFileConfigSourceProvider`. An example is provided as follows:
 
 ```java
+package my.app;
+
 import javax.enterprise.context.ApplicationScoped;
 
 import com.bearingsoftware.deltaspike.config.ExternalFileConfigSourceProvider;
@@ -61,6 +63,8 @@ public class ApplicationExternalFileConfigSourceProvider extends ExternalFileCon
 }
 ```
 
+The class then needs to be referenced to include it in the CDI context. Create a file within your project in the file `/META-INF/services/org.apache.deltaspike.core.spi.config.ConfigSourceProvider` containing the name of your class to register it, for example `my.app.ApplicationExternalFileConfigSourceProvider`.
+
 The external file is found through providing the location of the external folder as a system property when Java starts. An example is `-Dmy.values.properties.folder=/opt/my-application-properties`.
 
 The default set of properties is provided in the resources folder in the file `app.properties`, another properties file is then included in `/opt/my-application-properties/app.properties` which overrides the values **only** if provided.
@@ -73,3 +77,5 @@ A property can then be addressed using the prefix specified in the provider. In 
   @ConfigProperty(name = "$app{important.url}")
   private String importantUrl;
 ```
+
+A working example can be found in the projects tests.
